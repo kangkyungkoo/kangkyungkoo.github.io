@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kang Kyung Goo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="강경구">
+<meta name="claude:search" content="A four-page artist website for wood artist Kang Kyung Goo: a main page with profile, exhibitions and contact, and pages for an exhibition, wooden crosses and the signature Holding Cross. Gallery-white layout with large photographs, a lightbox viewer and an English/Korean language switch. Artist portfolio, gallery site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet gallery: white walls, wood, air
+   IDEA a gallery hang — each page a room, each photo a framed piece on the wall
+   PICTURE the works themselves, large; no drawn props
+   COLOUR gallery white, charcoal ink, walnut brown as the one accent
+   TYPE Jost (the geometric lettering of the artist's own captions) + Noto Sans KR; LAYOUT wide plates, captions under like wall labels */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#12100e);--ink:light-dark(#1d1a17,#ece7e1);--mute:light-dark(#6f675f,#a69d93);--line:light-dark(#e4dfd8,#2c2723);--wal:light-dark(#5b3a24,#c79a74);--card:light-dark(#fff,#1a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.7 Jost,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+:root[data-lang=ko] body{font-family:"Noto Sans KR",Jost,system-ui,sans-serif;word-break:keep-all}
+[data-lang=en] .ko,[data-lang=ko] .en{display:none!important}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--wal);outline-offset:3px}
+.view{display:none}.view.on{display:block;animation:in .5s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
+.logo{text-decoration:none;font-weight:500;letter-spacing:.02em;font-size:18px;margin-right:auto;font-family:Jost,sans-serif}
+.logo small{font-family:"Noto Sans KR";font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.nav a{text-decoration:none;font-size:15px;padding:10px 0;color:var(--mute);border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink);border-color:var(--wal)}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px;min-height:40px;font-size:14px}
+.lang:hover{border-color:var(--wal)}
+@media(max-width:720px){.nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home">Kang Kyung Goo<small>강경구</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#exhibition"><span class="en">Exhibition</span><span class="ko">전시 작품</span></a>
+    <a href="#crosses"><span class="en">Crosses</span><span class="ko">작품 십자가</span></a>
+    <a href="#holding-cross"><span class="en">Signature · Holding Cross</span><span class="ko">시그니처 · 홀딩십자가</span></a>
+    <a href="#home" data-go="contact"><span class="en">Contact</span><span class="ko">연락처</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="en">한국어</span><span class="ko">English</span></button>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:300;letter-spacing:-.01em;line-height:1}
+.hero .kr{font-family:"Noto Sans KR";font-size:clamp(20px,2.4vw,28px);color:var(--mute);margin:14px 0 26px;font-weight:300}
+.hero .role{font-size:19px;border-left:2px solid var(--wal);padding-left:16px;margin:0 0 18px}
+.hero p{max-width:34em;margin:0;color:var(--mute)}
+.hero figure{margin:0;background:var(--card);padding:clamp(14px,2.4vw,34px);box-shadow:0 30px 60px -30px rgba(40,25,10,.35)}
+.hero figure img{width:100%;aspect-ratio:1;object-fit:contain}
+.hero figcaption,.cap{font-size:13.5px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);max-width:1240px;margin:0 auto}
+.door{position:relative;display:block;text-decoration:none;overflow:hidden;background:#1d1a17;aspect-ratio:4/5}
+.door img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .4s;opacity:.88}
+.door:hover img{transform:scale(1.04);opacity:1}
+.door span.t{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:clamp(20px,2.2vw,26px);line-height:1.2}
+.door small{display:block;font-size:14px;opacity:.8;margin-top:4px}
+@media(max-width:760px){.doors{grid-template-columns:1fr}.door{aspect-ratio:16/10}}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px);font-weight:300}
+.sec-h a{font-size:15px;color:var(--wal)}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px)}
+.cv h3{font-size:15px;font-weight:500;color:var(--wal);margin:0 0 10px}
+.cv ul{list-style:none;padding:0;margin:0 0 26px}
+.cv li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.cv li b{font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:760px){.cv{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="hero">
+  <div>
+    <h1>Kang<br>Kyung Goo</h1>
+    <div class="kr">강경구 · <span class="en">Artist</span><span class="ko">아티스트</span></div>
+    <p class="role"><span class="en">Wood artist · Founder of Hodunamu (Walnut Tree) Studio</span><span class="ko">목조형 작가 · 호두나무공방 대표</span></p>
+    <p><span class="en">Born in Gokseong, South Korea. After a career as an advertising designer in Seoul and San Francisco, he turned to fine art and founded Hodunamu Studio, where he works in carved and painted wood — large pierced reliefs and wooden crosses.</span><span class="ko">전라남도 곡성 출생. 서울과 샌프란시스코에서 광고디자이너로 일한 뒤 순수미술로 전향해 호두나무공방을 열었습니다. 나무를 깎고 채색해 투각 부조 작품과 목십자가를 만듭니다.</span></p>
+  </div>
+  <figure><img src="img/wk01.jpg" alt="Bigbang_GENESIS, carved and painted wood relief"><figcaption>Bigbang_GENESIS · 1200 × 1200 mm</figcaption></figure>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="doors">
+  <a class="door" href="#exhibition"><img src="img/ex16t.jpg" alt="" style="object-position:50% 70%"><span class="t"><span class="en">Exhibition</span><span class="ko">전시 작품</span><small><span class="en">Continuous Form · 2024</span><span class="ko">지속적인 조형 · 2024</span></small></span></a>
+  <a class="door" href="#crosses"><img src="img/cr28t.jpg" alt=""><span class="t"><span class="en">Crosses</span><span class="ko">작품 십자가</span><small><span class="en">Light, wall and standing crosses</span><span class="ko">빛 · 벽걸이 · 스탠딩 십자가</span></small></span></a>
+  <a class="door" href="#holding-cross"><img src="img/sg08t.jpg" alt=""><span class="t"><span class="en">Signature · Holding Cross</span><span class="ko">시그니처 · 홀딩십자가</span><small><span class="en">A cross that embraces you</span><span class="ko">위안과 위로를 주는, 안아 주는 십자가</span></small></span></a>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Artist profile</span><span class="ko">작가 프로필</span></h2><a href="https://www.kowinsf.org/kyung-goo-kang" target="_blank" rel="noopener"><span class="en">Full profile on KOWINSF ↗</span><span class="ko">KOWINSF 작가 페이지 ↗</span></a></div>
+  <div class="cv" id="cv"></div>
+</div></div>
+</section>
+
+<!-- ============ EXHIBITION ============ -->
+<section class="view" id="v-exhibition">
+<style>
+.ph{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.ph .eyebrow{color:var(--wal);font-size:15px;margin:0 0 10px}
+.ph h1{font-size:clamp(40px,6vw,76px);font-weight:300}
+.ph p.lead{color:var(--mute);max-width:36em;margin:18px 0 0}
+.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+@media(max-width:760px){.ph{grid-template-columns:1fr}}
+.poster{max-width:1240px;margin:0 auto;background:#fff;padding:clamp(10px,3vw,40px)}
+.poster img{width:100%;max-height:72vh;object-fit:contain}
+.motto{max-width:1240px;margin:0 auto;text-align:center;font-size:clamp(20px,2.6vw,30px);font-weight:300;padding:clamp(20px,4vw,48px) 0}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,3vw,40px) clamp(14px,2.4vw,32px)}
+.work{all:unset;cursor:zoom-in;display:block}
+.work img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--card);padding:6%;box-shadow:0 18px 34px -22px rgba(40,25,10,.45);transition:transform .35s}
+.work:hover img{transform:translateY(-4px)}
+.work:focus-visible img{outline:2px solid var(--wal);outline-offset:3px}
+.work .n{display:block;margin-top:12px;font-size:16px;font-weight:400}
+.work .s{display:block;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.wall{columns:3 280px;column-gap:14px}
+.wall button{all:unset;cursor:zoom-in;display:block;margin:0 0 14px;break-inside:avoid}
+.wall img{width:100%;height:auto;background:var(--line)}
+.wall button:focus-visible{outline:2px solid var(--wal);outline-offset:3px}
+.note{color:var(--mute);max-width:40em;margin:-10px 0 26px}
+</style>
+<div class="band"><div class="ph">
+  <div>
+    <p class="eyebrow"><span class="en">4th Solo Exhibition · Art Nouveau Society</span><span class="ko">아르누보회 4th 개인전</span></p>
+    <h1><span class="en">Continuous Form</span><span class="ko">지속적인 조형</span></h1>
+    <p class="lead"><span class="en">Thirteen pieces from the Bigbang series, carved through layers of wood and painted in acrylic — fields of cells, seeds and stars that spread out from a centre.</span><span class="ko">‘Bigbang’ 연작. 나무를 여러 겹으로 투각하고 아크릴로 채색해, 중심에서 퍼져 나가는 세포와 씨앗, 별의 장(場)을 만들었습니다.</span></p>
+  </div>
+  <dl class="facts">
+    <div><dt><span class="en">Dates</span><span class="ko">일자</span></dt><dd><span class="en">June 4–9, 2024</span><span class="ko">2024년 6월 4~9일</span></dd></div>
+    <div><dt><span class="en">Venue</span><span class="ko">장소</span></dt><dd><span class="en">Suwon Manseok Exhibition Hall</span><span class="ko">수원시립만석전시관</span></dd></div>
+    <div><dt><span class="en">Organizer</span><span class="ko">주체·주관</span></dt><dd><span class="en">Art Nouveau Society</span><span class="ko">아르누보회</span></dd></div>
+    <div><dt><span class="en">Medium</span><span class="ko">재료</span></dt><dd><span class="en">Wood, acrylic paint</span><span class="ko">목재, 아크릴물감 채색</span></dd></div>
+    <div><dt><span class="en">Sizes</span><span class="ko">규격</span></dt><dd>1200×1200 (2) · 850×850 (2) · 650×650 (10) · 550×1200 (1) mm</dd></div>
+    <div><dt><span class="en">Made</span><span class="ko">제작</span></dt><dd>2022 – 2024</dd></div>
+  </dl>
+</div></div>
+<div class="band" style="padding-top:0"><div class="poster"><img src="img/ex04.jpg" alt="Exhibition poster: GOD — Exhibition of 4th Art Nouveau, 2024.06.04–09"></div>
+  <p class="motto">“INSPIRATION is meant in God or the spirit of God”</p></div>
+
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Works</span><span class="ko">출품작</span></h2></div>
+  <div class="works" id="works"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Installation view</span><span class="ko">전시 전경</span></h2></div>
+  <div class="wall" data-g="install"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Details</span><span class="ko">디테일</span></h2></div>
+  <div class="wall" data-g="detail"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">The Heart</span><span class="ko">하트</span></h2></div>
+  <p class="note"><span class="en">A heart drawn from intertwined organic lines, set in a white textured ground.</span><span class="ko">얽히고설킨 유기적인 선으로 그린 하트를 흰 질감의 바탕 위에 새겼습니다.</span></p>
+  <div class="wall" data-g="heart"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">In the studio</span><span class="ko">작업실에서</span></h2></div>
+  <div class="wall" data-g="studio"></div>
+</div></div>
+</section>
+
+<!-- ============ CROSSES ============ -->
+<section class="view" id="v-crosses">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 18px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .c{color:var(--mute);margin-left:6px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true] .c{color:inherit;opacity:.7}
+</style>
+<div class="band"><div class="ph">
+  <div>
+    <p class="eyebrow"><span class="en">Hodunamu Studio</span><span class="ko">호두나무공방</span></p>
+    <h1><span class="en">Crosses</span><span class="ko">작품 십자가</span></h1>
+    <p class="lead"><span class="en">Wooden crosses made by hand in the studio: pierced light boxes that glow from within, wall crosses, and carved standing crosses on blocks of old wood.</span><span class="ko">공방에서 손으로 만든 목십자가. 안에서 빛이 새어 나오는 투각 조명 십자가, 벽걸이 십자가, 오래된 나무토막 위에 세운 스탠딩 십자가입니다.</span></p>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  </div>
+  <figure style="margin:0"><img src="img/cr27.jpg" alt="Light-box cross glowing in a niche" style="width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"></figure>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap"><div class="wall" id="crwall"></div></div></div>
+</section>
+
+<!-- ============ HOLDING CROSS ============ -->
+<section class="view" id="v-holding-cross">
+<style>
+.sig{background:#1b1612;color:#efe8e0}
+.sig .ph h1{color:#fff}.sig .ph p.lead{color:#c9bdb0}.sig .eyebrow{color:#d6a77c!important}
+.sig-hero{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.sig-hero img{width:100%}
+.pts{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid #4a3d33}
+.pts li{padding:12px 0;border-bottom:1px solid #4a3d33}
+@media(max-width:760px){.sig-hero{grid-template-columns:1fr}}
+</style>
+<div class="sig band"><div class="sig-hero">
+  <img src="img/sg08.jpg" alt="Holding Cross in walnut with carved figure and INRI">
+  <div class="ph" style="display:block">
+    <p class="eyebrow"><span class="en">Signature</span><span class="ko">시그니처</span></p>
+    <h1><span class="en">Holding Cross</span><span class="ko">홀딩십자가</span></h1>
+    <p class="lead"><span class="en">“Holding” means to embrace. The artist's signature piece is a cross that holds you — a cross that offers comfort and consolation. Its gently curved solid-wood body stands on its own and rests in the hand, and the figure of Christ is drawn in a few carved lines beneath the INRI inscription.</span><span class="ko">‘홀딩(Holding)’은 안아 준다는 뜻입니다. 작가의 대표작 홀딩십자가는 위안과 위로를 건네는, 안아 주는 십자가입니다. 부드러운 곡선의 원목 몸체는 홀로 서고 손에 감싸 쥘 수 있으며, ‘INRI’ 아래 몇 줄의 새김선으로 그리스도를 그렸습니다.</span></p>
+    <ul class="pts">
+      <li><span class="en">Solid wood — walnut and dark-stained finishes</span><span class="ko">원목 — 월넛 및 짙은 색 마감</span></li>
+      <li><span class="en">A cross of comfort — to keep close and to hold</span><span class="ko">위로의 십자가 — 곁에 두고 품에 안는 형태</span></li>
+      <li><span class="en">Several sizes, from palm-sized to table-standing</span><span class="ko">손바닥 크기부터 탁상용까지 여러 크기</span></li>
+    </ul>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Gallery</span><span class="ko">갤러리</span></h2></div>
+  <div class="wall" data-g="sig"></div>
+</div></div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.foot h2{font-size:clamp(28px,3.4vw,40px);font-weight:300}
+.mail{display:inline-block;margin-top:10px;font-size:clamp(20px,2.6vw,28px);color:var(--wal);text-decoration:none;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.copy{border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:44px;padding:0 18px;margin-left:12px;font-size:14px;vertical-align:middle}
+.foot small{color:var(--mute)}
+dialog{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100dvh;background:rgba(12,10,8,.94);color:#eee}
+dialog::backdrop{background:transparent}
+.lb{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;color:#bbb}
+.lb-fig{position:relative;display:flex;align-items:center;justify-content:center;padding:0 60px;min-height:0}
+.lb-fig img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-cap{text-align:center;padding:12px 16px 18px;font-size:15px;min-height:52px}
+.lb button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:26px;line-height:1}
+.lb .pv,.lb .nx{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;opacity:.75}
+.lb .pv{left:6px}.lb .nx{right:6px}
+@media(max-width:600px){.lb-fig{padding:0 6px}.lb .pv,.lb .nx{top:auto;bottom:-56px;transform:none}}
+</style>
+<footer class="foot band" id="contact"><div class="wrap">
+  <div>
+    <h2><span class="en">Contact</span><span class="ko">연락처</span></h2>
+    <a class="mail" href="mailto:karlskang@naver.com">karlskang@naver.com</a><button class="copy" id="copy" type="button"><span class="en">Copy</span><span class="ko">복사</span></button>
+  </div>
+  <small>© Kang Kyung Goo · Hodunamu Studio</small>
+</div></footer>
+
+<dialog id="lb" aria-label="Image viewer"><div class="lb">
+  <div class="lb-bar"><span id="lbn"></span><button type="button" id="lbx" aria-label="Close">×</button></div>
+  <div class="lb-fig"><button class="pv" type="button" id="lbp" aria-label="Previous">‹</button><img id="lbi" alt=""><button class="nx" type="button" id="lbnx" aria-label="Next">›</button></div>
+  <div class="lb-cap" id="lbc"></div>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=(en,ko)=>`<span class="en">${en}</span><span class="ko">${ko}</span>`;
+const p2=n=>String(n).padStart(2,'0');
+
+/* ---- profile ---- */
+const cv=[
+ ['Education & Experience','학력 및 경력',[
+  ['1995','B.F.A. in Visual Design, Chosun University','조선대학교 미술대학 시각디자인과 졸업'],
+  ['1995','Advertising Designer, Cheil Worldwide','제일기획 광고디자이너 근무'],
+  ['1999','Advertising Designer, TBWA','TBWA 광고디자이너 근무'],
+  ['2000','Graduate School of Advertising Design, Hongik University','홍익대학교 대학원 광고디자인과 입학'],
+  ['2001','Degree, Academy of Art College, California, USA','미국 캘리포니아 Academy of Art College 입학 및 학위 취득'],
+  ['2003','Advertising Designer, comOn21','comOn21 광고디자이너 근무'],
+  ['2011 –','Founder of Hodunamu Studio / Active fine artist','호두나무공방 대표 및 미술 작가 활동 중']]],
+ ['Solo Exhibitions','개인전',[
+  ['2024. 06','4th Solo Exhibition (Suwon Manseok Exhibition Hall)','제4회 개인전 (수원시립 만석전시관)'],
+  ['2018. 02','3rd Solo Exhibition (Gallery 1898, Myeongdong Cathedral)','제3회 개인전 (명동성당 갤러리1898)'],
+  ['2016. 05','2nd Solo Exhibition (Gallery Are)','제2회 개인전 (갤러리 아래)'],
+  ['2014. 03','1st Solo Exhibition (Zazaknamu Gallery)','제1회 개인전 (자작나무 갤러리)']]],
+ ['Group Exhibitions','단체전',[
+  ['2026. 03','8th Art Nouveau Group Exhibition (Haeum Museum of Art)','제8회 아르누보 단체전 (해움미술관)'],
+  ['2024. 10','6th Art Nouveau Group Exhibition (Manseok Museum of Art)','제6회 아르누보 단체전 (미술관 만석)'],
+  ['2023. 09','5th Art Nouveau Group Exhibition (Arte Gallery)','제5회 아르누보 단체전 (아르떼갤러리)'],
+  ['2021. 04','Cheongju Wooden Cross Group Exhibition','청주 목십자가 단체전'],
+  ['2020. 04','Lenten Cross Exhibition (Saem Gallery)','사순절 십자가전 (샘 갤러리)'],
+  ['2019. 06','2nd Art Nouveau Group Exhibition (Hongik Museum of Art)','제2회 아르누보 단체전 (홍익미술관)'],
+  ['2017. 10','Aritaum Group Exhibition (Kukdong Gallery)','아리따움 단체전 (극동갤러리)']]],
+ ['Awards','수상 경력',[
+  ['2025. 09','Grand Prize in Western Painting, Gyeonggi Provincial Council Art Exhibition','경기도의회 미술전 서양화 부문 최우수상']]]];
+const col=g=>`<div><h3>${L(g[0],g[1])}</h3><ul>${g[2].map(r=>`<li><b>${r[0]}</b><span>${L(r[1],r[2])}</span></li>`).join('')}</ul></div>`;
+$('#cv').innerHTML=`<div>${col(cv[0])}${col(cv[3])}</div><div>${col(cv[1])}${col(cv[2])}</div>`;
+
+/* ---- galleries ---- */
+const works=[['GENESIS',1200],['EXODUS',1200],['NUMBERS',850],['JOSHUA',620],['WATERS',620],['ESTHER',620],['LIGHT',620],['SEPARATED',620],['JOB',620],['PROVERBS',620],['PSALMS',620],['SONGS',620],['TOBIT','510 × 1190']]
+ .map((w,i)=>({src:`wk${p2(i+1)}`,full:true,cap:(i<12?'Bigbang_':'')+w[0]+' · '+(typeof w[1]=='number'?w[1]+' × '+w[1]:w[1])+' mm'}));
+const set=(k,ids,en,ko)=>ids.map(i=>({src:k+p2(i),cap:L(en,ko)}));
+const G={
+ works,
+ install:set('ex',[21,22,23,14,16,15,17,18,19,20,13],'Installation view, Suwon Manseok Exhibition Hall, 2024','전시 전경, 수원시립만석전시관, 2024'),
+ detail:set('ex',[7,5,6,49,50,51,53,54,55,56],'Detail','디테일'),
+ heart:set('pk',[14,15,16,17,18,19,20],'The Heart','하트'),
+ studio:set('ex',[43,45,46,57,58,26,65],'At Hodunamu Studio','호두나무공방에서'),
+ sig:[...set('sg',[4,5,6,7,1,2,3,9,10,11,12,13],'Holding Cross','홀딩십자가'),...set('cr',[7],'Holding Cross, in the hand','손에 쥔 홀딩십자가')]
+};
+const CR=[
+ ['light','Light crosses','빛 십자가',[8,9,24,27,28,36,37,19,31]],
+ ['wall','Wall crosses','벽걸이 십자가',[15,21,29,32,33,35,22,17,1]],
+ ['stand','Standing crosses','스탠딩 십자가',[2,10,11,12,13,14,16,18,20,23,26,34,25]],
+ ['studio','In the studio','공방에서',[3,4,30]]];
+G.cr=CR.flatMap(c=>set('cr',c[3],c[1],c[2]).map(x=>(x.g=c[0],x)));
+
+const tile=(x,i,g)=>`<button type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
+$('#works').innerHTML=works.map((w,i)=>`<button class="work" type="button" data-g="works" data-i="${i}"><img loading="lazy" src="img/${w.src}.jpg" alt="${w.cap}"><span class="n">${w.cap.split(' · ')[0]}</span><span class="s">${w.cap.split(' · ')[1]}</span></button>`).join('');
+for(const el of $$('.wall[data-g]'))el.innerHTML=G[el.dataset.g].map((x,i)=>tile(x,i,el.dataset.g)).join('');
+
+let crf='all';
+const drawCr=()=>{
+  $('#chips').innerHTML=[['all','All','전체',G.cr.length],...CR.map(c=>[c[0],c[1],c[2],c[3].length])].map(c=>`<button class="chip" type="button" data-f="${c[0]}" aria-pressed="${crf==c[0]}">${L(c[1],c[2])}<span class="c">${c[3]}</span></button>`).join('');
+  $('#crwall').innerHTML=G.cr.map((x,i)=>crf=='all'||x.g==crf?tile(x,i,'cr'):'').join('');
+};
+drawCr();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){crf=b.dataset.f;drawCr()}});
+
+/* ---- lightbox ---- */
+const lb=$('#lb');let cur=null,idx=0;
+const vis=()=>cur=='cr'&&crf!='all'?G.cr.map((x,i)=>[x,i]).filter(a=>a[0].g==crf).map(a=>a[1]):G[cur].map((_,i)=>i);
+const show=()=>{const x=G[cur][idx],v=vis();$('#lbi').src=`img/${x.src}.jpg`;$('#lbc').innerHTML=x.cap;$('#lbn').textContent=(v.indexOf(idx)+1)+' / '+v.length};
+const step=d=>{const v=vis();idx=v[(v.indexOf(idx)+d+v.length)%v.length];show()};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;cur=b.dataset.g;idx=+b.dataset.i;show();try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+$('#lbx').onclick=()=>lb.close();$('#lbp').onclick=()=>step(-1);$('#lbnx').onclick=()=>step(1);
+lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)});
+lb.addEventListener('click',e=>{if(e.target.classList.contains('lb-fig'))lb.close()});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+/* ---- language ---- */
+const root=document.documentElement;
+const setLang=l=>{root.dataset.lang=l;root.lang=l;try{localStorage.setItem('kkg-lang',l)}catch(_){}};
+try{const s=localStorage.getItem('kkg-lang');if(s=='ko'||s=='en')setLang(s)}catch(_){}
+$('#lang').onclick=()=>setLang(root.dataset.lang=='en'?'ko':'en');
+
+/* ---- copy ---- */
+$('#copy').onclick=async e=>{const b=e.currentTarget,o=b.innerHTML;try{await navigator.clipboard.writeText('karlskang@naver.com');b.innerHTML=L('Copied','복사됨')}catch(_){b.innerHTML=L('Select the address','주소를 선택하세요')}setTimeout(()=>b.innerHTML=o,1600)};
+
+/* ---- routing ---- */
+const pages=['home','exhibition','crosses','holding-cross'];
+const route=()=>{const h=location.hash.slice(1),p=pages.includes(h)?h:'home';
+  for(const v of $$('.view'))v.classList.toggle('on',v.id=='v-'+p);
+  for(const a of $$('.nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+p&&!a.dataset.go),$$('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+  window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+$('.nav a[data-go]').addEventListener('click',e=>{e.preventDefault();$('#contact').scrollIntoView({behavior:'smooth'})});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

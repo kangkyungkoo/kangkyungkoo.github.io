@@ -1,0 +1,14 @@
+{
+  "name": "Kang Kyung Goo · 강경구",
+  "short_name": "강경구",
+  "description": "Artist Kang Kyung Goo — exhibitions, wooden crosses and the Holding Cross",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf8",
+  "theme_color": "#fbfaf8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
