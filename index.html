@@ -281,6 +281,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
       <p class="ko">“나는 알파요 오메가요 처음과 마지막이요 시작과 끝이라”(요한계시록 22:13). 작품 ‘알파와 오메가’는 첫 선과 끝 선이 하나의 선으로 이어지는, 한 선으로 그린 십자가를 보여준다. 곡선의 이음으로 완성된 현재의 의미가 과거 혹은 미래와 맞닿아 있음을 보여준다.</p>
       <p class="ko">작품 ‘베드로의 의자’에 앉아서 순간과 영원의 간극, 없음과 있음의 경계를 바라본다. “그러므로 깨어있으라”(마가복음 13:35).</p></div>
   </div>
+  <div class="works" id="w3" style="margin-bottom:26px"></div>
   <ul class="wl" id="wl3"></ul>
   <div class="wall" data-g="ex3"></div>
 </div></div>
@@ -418,7 +419,11 @@ G.ex2=set('pp',rng(24,48),'Blooming, 2015','피어나다, 2015');
 G.ex3=rng(54,81).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves and Connection, 2018','곡선과 이음, 2018')}));
 G.ex3.unshift({src:'pp02',cap:L('Gallery 1898, 2018','1898갤러리, 2018')});
 const w3=[['Father','아버지','130×150','petrified wood, stained glass','나무화석, 스테인드글라스'],['Shelter','안식처','150×150','walnut','월넛'],['Mother and Child 母子','母子','130×50, 170×50','ebony','흑단'],['Family 家族','가족(家族)','160×70, 190×70','padauk','파덕'],['I Am the Door','나는 문이다','1200×1600','traditional lattice window, hanji','세살창문, 한지'],['古','古','100×150','ebony','흑단'],['槁','槁','100×150','ebony, charcoal','흑단, 숯'],['Alpha and Omega','알파와 오메가','230×550','ebony, silver','흑단, silver'],["Peter's Chair",'베드로의 의자','400×400×700','300-year-old reclaimed teak','3백 년 된 고재 티크']];
-document.getElementById('wl3').innerHTML=w3.map(w=>`<li>${L(w[0],w[1])}<span>${w[2]} · ${L(w[3],w[4])}</span></li>`).join('');
+const w3img={'Mother and Child 母子':'pp71','Family 家族':'pp67','I Am the Door':'pp57','古':'pp69','槁':'pp62',"Peter's Chair":'pp65'};
+G.w3=w3.filter(w=>w3img[w[0]]).map(w=>({src:w3img[w[0]],t:L(w[0],w[1]),s:w[2]+' · '+L(w[3],w[4]),cap:L(w[0]+' · '+w[2]+' · '+w[3],w[1]+' · '+w[2]+' · '+w[4])}));
+document.getElementById('w3').innerHTML=G.w3.map((w,i)=>`<button class="work" type="button" data-g="w3" data-i="${i}"><img loading="lazy" src="img/${w.src}t.jpg" alt="" style="padding:4%"><span class="n">${w.t}</span><span class="s" style="white-space:normal">${w.s}</span></button>`).join('');
+const rest=w3.filter(w=>!w3img[w[0]]);
+document.getElementById('wl3').innerHTML=rest.length?`<li style="grid-column:1/-1;border:0;color:var(--mute)">${L('Also in the exhibition','함께 전시된 작품')}</li>`+rest.map(w=>`<li>${L(w[0],w[1])}<span>${w[2]} · ${L(w[3],w[4])}</span></li>`).join(''):'';
 G.cr=CR.flatMap(c=>set('cr',c[3],c[1],c[2]).map(x=>(x.g=c[0],x)));
 
 const SOLD=new Set(['wk10','wk11','pk15','pk17']);
