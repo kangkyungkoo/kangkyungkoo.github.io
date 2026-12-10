@@ -421,7 +421,7 @@ G.ex3=rng(54,81).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves a
 G.ex3.unshift({src:'pp02',cap:L('Gallery 1898, 2018','1898갤러리, 2018')});
 document.getElementById('ex3n').textContent=G.ex3.length;
 const w3=[['Father','아버지','130×150','petrified wood, stained glass','나무화석, 스테인드글라스'],['Shelter','안식처','150×150','walnut','월넛'],['Mother and Child 母子','母子','130×50, 170×50','ebony','흑단'],['Family 家族','가족(家族)','160×70, 190×70','padauk','파덕'],['I Am the Door','나는 문이다','1200×1600','traditional lattice window, hanji','세살창문, 한지'],['古','古','100×150','ebony','흑단'],['槁','槁','100×150','ebony, charcoal','흑단, 숯'],['Alpha and Omega','알파와 오메가','230×550','ebony, silver','흑단, silver'],["Peter's Chair",'베드로의 의자','400×400×700','300-year-old reclaimed teak','3백 년 된 고재 티크']];
-const w3img={'Mother and Child 母子':'pp71','Family 家族':'pp67','I Am the Door':'pp57','古':'pp69','槁':'pp62',"Peter's Chair":'pp65'};
+const w3img={'Mother and Child 母子':'pp71','Family 家族':'pp67','I Am the Door':'pp56','古':'pp69','槁':'pp62',"Peter's Chair":'pp65'};
 G.w3=w3.filter(w=>w3img[w[0]]).map(w=>({src:w3img[w[0]],t:L(w[0],w[1]),s:w[2]+' · '+L(w[3],w[4]),cap:L(w[0]+' · '+w[2]+' · '+w[3],w[1]+' · '+w[2]+' · '+w[4])}));
 document.getElementById('w3').innerHTML=G.w3.map((w,i)=>`<button class="work" type="button" data-g="w3" data-i="${i}"><img loading="lazy" src="img/${w.src}t.jpg" alt="" style="padding:4%"><span class="n">${w.t}</span><span class="s" style="white-space:normal">${w.s}</span></button>`).join('');
 const rest=w3.filter(w=>!w3img[w[0]]);
