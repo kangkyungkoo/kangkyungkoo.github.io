@@ -417,7 +417,7 @@ const rng=(a,b,skip=[])=>Array.from({length:b-a+1},(_,i)=>a+i).filter(n=>!skip.i
 G.journal=[...set('pp',[5,6],'Studio journal','공방 일지'),...set('cr',[3,4,30],'At Hodunamu Studio','호두나무공방에서')];
 G.ex1=set('pp',rng(9,20,[17]),'The Beginning Cross, 2013','시작의 십자가, 2013');
 G.ex2=set('pp',rng(24,48),'Blooming, 2015','피어나다, 2015');
-G.ex3=rng(54,81).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves and Connection, 2018','곡선과 이음, 2018')}));
+G.ex3=rng(54,81,[57]).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves and Connection, 2018','곡선과 이음, 2018')}));
 G.ex3.unshift({src:'pp02',cap:L('Gallery 1898, 2018','1898갤러리, 2018')});
 document.getElementById('ex3n').textContent=G.ex3.length;
 const w3=[['Father','아버지','130×150','petrified wood, stained glass','나무화석, 스테인드글라스'],['Shelter','안식처','150×150','walnut','월넛'],['Mother and Child 母子','母子','130×50, 170×50','ebony','흑단'],['Family 家族','가족(家族)','160×70, 190×70','padauk','파덕'],['I Am the Door','나는 문이다','1200×1600','traditional lattice window, hanji','세살창문, 한지'],['古','古','100×150','ebony','흑단'],['槁','槁','100×150','ebony, charcoal','흑단, 숯'],['Alpha and Omega','알파와 오메가','230×550','ebony, silver','흑단, silver'],["Peter's Chair",'베드로의 의자','400×400×700','300-year-old reclaimed teak','3백 년 된 고재 티크']];
