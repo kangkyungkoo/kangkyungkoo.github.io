@@ -137,6 +137,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 .wall button:focus-visible{outline:2px solid var(--wal);outline-offset:3px}
 .note{color:var(--mute);max-width:40em;margin:-10px 0 26px}
 </style>
+<div class="band"><div class="wrap">
+  <div class="sec-h"><h1 style="font-size:clamp(34px,5vw,60px);font-weight:300">Work of Art</h1><span class="soldnote"><span class="dot" style="margin:0 6px 0 0"></span><span class="en">Sold</span><span class="ko">판매완료</span></span></div>
+  <div class="works" id="woa"></div>
+</div></div>
+
 <div class="band"><div class="ph">
   <div>
     <p class="eyebrow"><span class="en">4th Solo Exhibition · Art Nouveau Society</span><span class="ko">아르누보회 4th 개인전</span></p>
@@ -156,7 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
   <p class="motto">“INSPIRATION is meant in God or the spirit of God”</p></div>
 
 <div class="band"><div class="wrap">
-  <div class="sec-h"><h2><span class="en">Works</span><span class="ko">출품작</span></h2><span class="soldnote"><span class="dot" style="margin:0 6px 0 0"></span><span class="en">Sold</span><span class="ko">판매완료</span></span></div>
+  <div class="sec-h"><h2><span class="en">Works</span><span class="ko">출품작</span></h2></div>
   <div class="works" id="works"></div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -168,7 +173,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
   <div class="wall" data-g="detail"></div>
 </div></div>
 <div class="band"><div class="wrap">
-  <div class="sec-h"><h2><span class="en">Recent works</span><span class="ko">최근 작품</span></h2><span class="soldnote"><span class="dot" style="margin:0 6px 0 0"></span><span class="en">Sold</span><span class="ko">판매완료</span></span></div>
+  <div class="sec-h"><h2><span class="en">Recent works</span><span class="ko">최근 작품</span></h2></div>
   <div class="sf">
     <div>
       <p class="eyebrow" style="color:var(--wal);margin:0 0 6px"><span class="en">San Francisco · Online exhibition</span><span class="ko">샌프란시스코 · 온라인 전시</span></p>
@@ -183,7 +188,6 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
       <div><dt><span class="en">Artists</span><span class="ko">참여 작가</span></dt><dd>HJ Chae, Jung Eun Lee, Catherine Lee, Kyung Koo Kang, Ji Jung Lim</dd></div>
     </dl>
   </div>
-  <div class="works" id="recent" style="margin-bottom:40px"></div>
   <p class="note"><span class="en">The Heart — a heart drawn from intertwined organic lines, set in a white textured ground.</span><span class="ko">하트 — 얽히고설킨 유기적인 선으로 그린 하트를 흰 질감의 바탕 위에 새겼습니다.</span></p>
   <div class="wall" data-g="heart"></div>
 </div></div>
@@ -399,7 +403,7 @@ const works=[['GENESIS',1200],['EXODUS',1200],['NUMBERS',850],['JOSHUA',620],['W
  .map((w,i)=>({src:`wk${p2(i+1)}`,full:true,cap:(i<12?'Bigbang_':'')+w[0]+' · '+(typeof w[1]=='number'?w[1]+' × '+w[1]:w[1])+' mm'}));
 const set=(k,ids,en,ko)=>ids.map(i=>({src:k+p2(i),cap:L(en,ko)}));
 const G={
- works,
+ works:works.slice(12),
  install:set('ex',[21,22,23,14,16,15,17,18,19,20,13],'Installation view, Suwon Manseok Exhibition Hall, 2024','전시 전경, 수원시립만석전시관, 2024'),
  detail:set('ex',[7,5,6,49,50,51,53,54,55,56],'Detail','디테일'),
  heart:set('pk',[14,18,19,20],'The Heart','하트'),
@@ -431,8 +435,10 @@ G.cr=CR.flatMap(c=>set('cr',c[3],c[1],c[2]).map(x=>(x.g=c[0],x)));
 const SOLD=new Set(['wk10','wk11','pk15','pk17']);
 const SOLDL=L('Sold','판매완료');
 const tile=(x,i,g)=>`<button type="button"${SOLD.has(x.src)?' class="sold" aria-label="Sold"':''} data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
-$('#works').innerHTML=works.map((w,i)=>`<button class="work${SOLD.has(w.src)?' sold':''}" type="button" data-g="works" data-i="${i}"><img loading="lazy" src="img/${w.src}.jpg" alt="${w.cap}"><span class="n">${w.cap.split(' · ')[0]}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s">${w.cap.split(' · ')[1]}</span></button>`).join('');
-$('#recent').innerHTML=G.recent.map((w,i)=>`<button class="work" type="button" data-g="recent" data-i="${i}"><img loading="lazy" src="img/${w.src}t.jpg" alt=""><span class="n">${w.t}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s">${w.s}</span></button>`).join('');
+G.woa=[...works.slice(0,12).map(w=>({src:w.src,full:1,t:w.cap.split(' · ')[0],s:w.cap.split(' · ')[1],cap:w.cap})),...G.recent];
+const card=(w,i,g)=>`<button class="work" type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${w.src}${w.full?'':'t'}.jpg" alt=""><span class="n">${w.t}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s" style="white-space:normal">${w.s}</span></button>`;
+$('#woa').innerHTML=G.woa.map((w,i)=>card(w,i,'woa')).join('');
+$('#works').innerHTML=G.works.map((w,i)=>`<button class="work${SOLD.has(w.src)?' sold':''}" type="button" data-g="works" data-i="${i}"><img loading="lazy" src="img/${w.src}.jpg" alt="${w.cap}"><span class="n">${w.cap.split(' · ')[0]}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s">${w.cap.split(' · ')[1]}</span></button>`).join('');
 for(const el of $$('.wall[data-g]'))el.innerHTML=G[el.dataset.g].map((x,i)=>tile(x,i,el.dataset.g)).join('');
 
 let crf='all';
