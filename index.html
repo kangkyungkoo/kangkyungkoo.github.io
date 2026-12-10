@@ -416,7 +416,7 @@ const caps3={56:['I Am the Door · 1200×1600 · traditional lattice window, han
 const rng=(a,b,skip=[])=>Array.from({length:b-a+1},(_,i)=>a+i).filter(n=>!skip.includes(n));
 G.journal=[...set('pp',[5,6],'Studio journal','공방 일지'),...set('cr',[3,4,30],'At Hodunamu Studio','호두나무공방에서')];
 G.ex1=set('pp',rng(9,20,[17]),'The Beginning Cross, 2013','시작의 십자가, 2013');
-G.ex2=set('pp',rng(24,48),'Blooming, 2015','피어나다, 2015');
+G.ex2=set('pp',rng(24,48,[31]),'Blooming, 2015','피어나다, 2015');
 G.ex3=rng(54,81,[57,65,68]).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves and Connection, 2018','곡선과 이음, 2018')}));
 G.ex3.unshift({src:'pp02',cap:L('Gallery 1898, 2018','1898갤러리, 2018')});
 document.getElementById('ex3n').textContent=G.ex3.length;
