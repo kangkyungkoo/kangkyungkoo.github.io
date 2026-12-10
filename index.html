@@ -432,7 +432,7 @@ const SOLD=new Set(['wk10','wk11','pk15','pk17']);
 const SOLDL=L('Sold','판매완료');
 const tile=(x,i,g)=>`<button type="button"${SOLD.has(x.src)?' class="sold" aria-label="Sold"':''} data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
 G.woa=[...works.map(w=>({src:w.src,full:1,fill:w.src=='wk13',t:w.cap.split(' · ')[0],s:w.cap.split(' · ')[1],cap:w.cap})),...G.recent];
-const card=(w,i,g)=>`<button class="work" type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${w.src}${w.full?'':'t'}.jpg" alt=""${w.fill?' style="object-fit:cover"':''}><span class="n">${w.t}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s" style="white-space:normal">${w.s}</span></button>`;
+const card=(w,i,g)=>`<button class="work" type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${w.src}${w.full?'':'t'}.jpg" alt=""${(w.fill||['pk15','pk17'].includes(w.src))?' style="object-fit:cover"':''}><span class="n">${w.t}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s" style="white-space:normal">${w.s}</span></button>`;
 $('#woa').innerHTML=G.woa.map((w,i)=>card(w,i,'woa')).join('');
 for(const el of $$('.wall[data-g]'))el.innerHTML=G[el.dataset.g].map((x,i)=>tile(x,i,el.dataset.g)).join('');
 
