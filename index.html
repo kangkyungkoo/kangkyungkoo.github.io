@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
   <p class="motto">“INSPIRATION is meant in God or the spirit of God”</p></div>
 
 <div class="band"><div class="wrap">
-  <div class="sec-h"><h2><span class="en">Works</span><span class="ko">출품작</span></h2></div>
+  <div class="sec-h"><h2><span class="en">Works</span><span class="ko">출품작</span></h2><span class="soldnote"><span class="dot" style="margin:0 6px 0 0"></span><span class="en">Sold</span><span class="ko">판매완료</span></span></div>
   <div class="works" id="works"></div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -213,6 +213,10 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 .wl li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
 .wl li span{color:var(--mute);font-size:14px;display:block}
 .wall figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+.sold,.wall button.sold{position:relative}
+.sold::after{content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;background:#d62b1f;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.35)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#d62b1f;margin-left:7px;vertical-align:1px}
+.soldnote{font-size:14px;color:var(--mute)}
 </style>
 <div class="cr-hero band"><div class="in">
   <blockquote><span class="en">“I have spread out my hands all the day unto a rebellious people.”</span><span class="ko">“나는 반항하는 백성들에게 날마다 팔을 벌리고 있었다”</span><cite><span class="en">Isaiah 65:2</span><span class="ko">이사야서 65:2</span></cite></blockquote>
@@ -233,19 +237,16 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 <div id="cr-shows">
 <div class="band show"><div class="wrap">
   <div class="show-h"><span class="no">1</span><h2><span class="en">The Beginning Cross</span><span class="ko">시작의 십자가</span></h2><p><span class="en">1st Kang Kyung Goo Cross Exhibition · 2013 · Zazaknamu Gallery</span><span class="ko">제1회 강경구 십자가전 · 2013 · 자작나무갤러리</span></p></div>
-  <div class="vid"><video controls preload="none" playsinline poster="img/video2.jpg" src="img/video2.mp4"></video></div>
   <div class="wall" data-g="ex1"></div>
 </div></div>
 
 <div class="band show"><div class="wrap">
   <div class="show-h"><span class="no">2</span><h2><span class="en">Blooming</span><span class="ko">피어나다</span></h2><p><span class="en">2nd Kang Kyung Goo Cross Exhibition · 2015 · Mulkkobang Gallery</span><span class="ko">제2회 강경구 십자가전 · 2015 · 물꼬방갤러리</span></p></div>
-  <div class="vid"><video controls preload="none" playsinline poster="img/video3.jpg" src="img/video3.mp4"></video></div>
   <div class="wall" data-g="ex2"></div>
 </div></div>
 
 <div class="band show"><div class="wrap">
   <div class="show-h"><span class="no">3</span><h2><span class="en">Curves and Connection</span><span class="ko">곡선과 이음</span></h2><p><span class="en">3rd Kang Kyung Goo Cross Exhibition · 2018 · Gallery 1898</span><span class="ko">제3회 강경구 십자가전 · 2018 · 1898갤러리</span></p></div>
-  <div class="vid"><video controls preload="none" playsinline poster="img/video4.jpg" src="img/video4.mp4"></video></div>
   <div class="essay">
     <div><h3><small>#1</small><span class="en">Feast of Curve</span><span class="ko">곡선의 향연</span></h3>
       <p class="en">Connect line to line, let the lines cross, and before long the straight line has become a curve. The curve, in the end, is another line that embraces the straight. Nietzsche said that all truth is crooked; the Austrian architect Hundertwasser, known for his curving buildings, said that the straight line is godless.</p>
@@ -402,8 +403,10 @@ const w3=[['Father','아버지','130×150','petrified wood, stained glass','나�
 document.getElementById('wl3').innerHTML=w3.map(w=>`<li>${L(w[0],w[1])}<span>${w[2]} · ${L(w[3],w[4])}</span></li>`).join('');
 G.cr=CR.flatMap(c=>set('cr',c[3],c[1],c[2]).map(x=>(x.g=c[0],x)));
 
-const tile=(x,i,g)=>`<button type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
-$('#works').innerHTML=works.map((w,i)=>`<button class="work" type="button" data-g="works" data-i="${i}"><img loading="lazy" src="img/${w.src}.jpg" alt="${w.cap}"><span class="n">${w.cap.split(' · ')[0]}</span><span class="s">${w.cap.split(' · ')[1]}</span></button>`).join('');
+const SOLD=new Set(['wk10','wk11','pk15','pk17']);
+const SOLDL=L('Sold','판매완료');
+const tile=(x,i,g)=>`<button type="button"${SOLD.has(x.src)?' class="sold" aria-label="Sold"':''} data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
+$('#works').innerHTML=works.map((w,i)=>`<button class="work${SOLD.has(w.src)?' sold':''}" type="button" data-g="works" data-i="${i}"><img loading="lazy" src="img/${w.src}.jpg" alt="${w.cap}"><span class="n">${w.cap.split(' · ')[0]}${SOLD.has(w.src)?'<span class="dot" title="Sold"></span>':''}</span><span class="s">${w.cap.split(' · ')[1]}</span></button>`).join('');
 for(const el of $$('.wall[data-g]'))el.innerHTML=G[el.dataset.g].map((x,i)=>tile(x,i,el.dataset.g)).join('');
 
 let crf='all';
@@ -417,7 +420,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)
 /* ---- lightbox ---- */
 const lb=$('#lb');let cur=null,idx=0;
 const vis=()=>cur=='cr'&&crf!='all'?G.cr.map((x,i)=>[x,i]).filter(a=>a[0].g==crf).map(a=>a[1]):G[cur].map((_,i)=>i);
-const show=()=>{const x=G[cur][idx],v=vis();$('#lbi').src=`img/${x.src}.jpg`;$('#lbc').innerHTML=x.cap;$('#lbn').textContent=(v.indexOf(idx)+1)+' / '+v.length};
+const show=()=>{const x=G[cur][idx],v=vis();$('#lbi').src=`img/${x.src}.jpg`;$('#lbc').innerHTML=x.cap+(SOLD.has(x.src)?' <span class="dot"></span> '+SOLDL:'');$('#lbn').textContent=(v.indexOf(idx)+1)+' / '+v.length};
 const step=d=>{const v=vis();idx=v[(v.indexOf(idx)+d+v.length)%v.length];show()};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;cur=b.dataset.g;idx=+b.dataset.i;show();try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
 $('#lbx').onclick=()=>lb.close();$('#lbp').onclick=()=>step(-1);$('#lbnx').onclick=()=>step(1);
