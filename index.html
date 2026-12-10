@@ -181,22 +181,99 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 <!-- ============ CROSSES ============ -->
 <section class="view" id="v-crosses">
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 18px;min-height:44px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip .c{color:var(--mute);margin-left:6px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed=true] .c{color:inherit;opacity:.7}
+.cr-hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;color:#fff;background:#2a1a12 url(img/pp01.jpg) center/cover}
+.cr-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,8,.15),rgba(20,12,8,.78))}
+.cr-hero .in{position:relative;max-width:1240px;margin:0 auto;width:100%}
+.cr-hero blockquote{margin:0 0 28px;font-size:clamp(22px,3vw,34px);font-weight:300;line-height:1.35;max-width:22em;text-wrap:balance}
+.cr-hero cite{display:block;font-style:normal;font-size:15px;opacity:.8;margin-top:10px}
+.cr-hero h1{font-size:clamp(40px,6vw,76px);font-weight:300}
+.cr-hero p{margin:10px 0 0;opacity:.85;font-size:18px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px}
+.toc a{color:#fff;opacity:.85;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding:8px 0}
+.vid{position:relative;background:#000;aspect-ratio:16/9;margin:0 0 22px}
+.vid video{position:absolute;inset:0;width:100%;height:100%}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.show{border-top:1px solid var(--line)}
+.show-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(16px,3vw,36px);align-items:baseline;margin-bottom:24px}
+.show-h .no{font-size:clamp(44px,6vw,72px);font-weight:300;color:var(--wal);line-height:1;grid-row:span 2}
+.show-h h2{font-size:clamp(28px,3.6vw,44px);font-weight:300}
+.show-h p{margin:0;color:var(--mute)}
+.essay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:8px 0 34px}
+.essay h3{font-size:19px;font-weight:400;margin-bottom:8px}
+.essay h3 small{display:block;color:var(--wal);font-size:14px;margin-bottom:2px}
+.essay p{margin:0 0 10px;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.essay{grid-template-columns:1fr}}
+.wl{list-style:none;padding:0;margin:0 0 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 32px}
+.wl li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.wl li span{color:var(--mute);font-size:14px;display:block}
+.wall figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 </style>
-<div class="band"><div class="ph">
-  <div>
-    <p class="eyebrow"><span class="en">Hodunamu Studio</span><span class="ko">호두나무공방</span></p>
-    <h1><span class="en">Crosses</span><span class="ko">작품 십자가</span></h1>
-    <p class="lead"><span class="en">Wooden crosses made by hand in the studio: pierced light boxes that glow from within, wall crosses, and carved standing crosses on blocks of old wood.</span><span class="ko">공방에서 손으로 만든 목십자가. 안에서 빛이 새어 나오는 투각 조명 십자가, 벽걸이 십자가, 오래된 나무토막 위에 세운 스탠딩 십자가입니다.</span></p>
-    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
-  </div>
-  <figure style="margin:0"><img src="img/cr27.jpg" alt="Light-box cross glowing in a niche" style="width:100%;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)"></figure>
+<div class="cr-hero band"><div class="in">
+  <blockquote><span class="en">“I have spread out my hands all the day unto a rebellious people.”</span><span class="ko">“나는 반항하는 백성들에게 날마다 팔을 벌리고 있었다”</span><cite><span class="en">Isaiah 65:2</span><span class="ko">이사야서 65:2</span></cite></blockquote>
+  <h1><span class="en">Crosses</span><span class="ko">작품 십자가</span></h1>
+  <p><span class="en">The carpenter who makes crosses</span><span class="ko">십자가를 만드는 목수</span></p>
+  <nav class="toc"><a href="#crosses" data-to="cr-studio"><span class="en">Studio journal</span><span class="ko">공방 일지</span></a><a href="#crosses" data-to="cr-shows"><span class="en">Cross exhibitions</span><span class="ko">십자가전</span></a><a href="#crosses" data-to="cr-col"><span class="en">Collection</span><span class="ko">작품 모음</span></a></nav>
 </div></div>
-<div class="band" style="padding-top:0"><div class="wrap"><div class="wall" id="crwall"></div></div></div>
+
+<div class="band" id="cr-studio"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Studio journal · Work sketches</span><span class="ko">공방 일지 · 작업 스케치</span></h2></div>
+  <div class="split">
+    <div class="vid"><video controls preload="none" playsinline poster="img/video1.jpg" src="img/video1.mp4"></video></div>
+    <div><p class="note" style="margin:0 0 20px"><span class="en">At Hodunamu Studio — planing, cutting and joining wood until a cross takes shape.</span><span class="ko">호두나무공방에서 — 나무를 대패질하고, 자르고, 이어 붙여 십자가의 모양을 찾아갑니다.</span></p>
+    <div class="wall" data-g="journal" style="columns:2 140px"></div></div>
+  </div>
+</div></div>
+
+<div id="cr-shows">
+<div class="band show"><div class="wrap">
+  <div class="show-h"><span class="no">1</span><h2><span class="en">The Beginning Cross</span><span class="ko">시작의 십자가</span></h2><p><span class="en">1st Kang Kyung Goo Cross Exhibition · 2013 · Zazaknamu Gallery</span><span class="ko">제1회 강경구 십자가전 · 2013 · 자작나무갤러리</span></p></div>
+  <div class="vid"><video controls preload="none" playsinline poster="img/video2.jpg" src="img/video2.mp4"></video></div>
+  <div class="wall" data-g="ex1"></div>
+</div></div>
+
+<div class="band show"><div class="wrap">
+  <div class="show-h"><span class="no">2</span><h2><span class="en">Blooming</span><span class="ko">피어나다</span></h2><p><span class="en">2nd Kang Kyung Goo Cross Exhibition · 2015 · Mulkkobang Gallery</span><span class="ko">제2회 강경구 십자가전 · 2015 · 물꼬방갤러리</span></p></div>
+  <div class="vid"><video controls preload="none" playsinline poster="img/video3.jpg" src="img/video3.mp4"></video></div>
+  <div class="wall" data-g="ex2"></div>
+</div></div>
+
+<div class="band show"><div class="wrap">
+  <div class="show-h"><span class="no">3</span><h2><span class="en">Curves and Connection</span><span class="ko">곡선과 이음</span></h2><p><span class="en">3rd Kang Kyung Goo Cross Exhibition · 2018 · Gallery 1898</span><span class="ko">제3회 강경구 십자가전 · 2018 · 1898갤러리</span></p></div>
+  <div class="vid"><video controls preload="none" playsinline poster="img/video4.jpg" src="img/video4.mp4"></video></div>
+  <div class="essay">
+    <div><h3><small>#1</small><span class="en">Feast of Curve</span><span class="ko">곡선의 향연</span></h3>
+      <p class="en">Connect line to line, let the lines cross, and before long the straight line has become a curve. The curve, in the end, is another line that embraces the straight. Nietzsche said that all truth is crooked; the Austrian architect Hundertwasser, known for his curving buildings, said that the straight line is godless.</p>
+      <p class="en">A curve that holds the straight line within it is the Korean sensibility that sought to hold all of nature — and my own will to give form to the heart of God that embraces people. Our everyday life, too, is a curve.</p>
+      <p class="ko">곧게 이어진 선과 선을 연결하고, 그 선들이 교차하다 보면 어느덧 직선은 곡선이 된다. 곡선은 결국 직선을 포용한 또 하나의 선이 된다. 철학자 니체는 ‘모든 진리는 휘어져 있다’고 했고, 곡선의 건축으로 유명한 오스트리아 건축가인 훈데르트바서는 ‘직선은 신의 부재이다.’라고 했다.</p>
+      <p class="ko">직선을 품어 안은 곡선은 모든 자연을 담고자 했던 한국적 정서이면서 인간을 포용하는 신의 마음을 형상화하고자 하는 나의 의지이다. 우리의 일상도 또한 곡선이다.</p></div>
+    <div><h3><small>#2</small><span class="en">Art of Connection</span><span class="ko">이음의 미학</span></h3>
+      <p class="en">Another idea running through this exhibition is connection — strictly speaking, not a connection or a junction so much as a relationship. It is work that joins person and person, God and us, life and death, past and present, present and future, space and space.</p>
+      <p class="en">The works “I Am the Door,” “古” and “槁” show this intention most clearly.</p>
+      <p class="ko">이번 전시를 관통하는 또 하나의 개념은 이음이다. 이음은 엄밀하게 말해, connection이나 junction이라기보다 relationship이다. 사람과 사람, 하느님과 우리, 삶과 죽음, 과거와 현재, 현재와 미래, 공간과 공간을 잇는 작업이다.</p>
+      <p class="ko">작품 ‘나는 문이다’, ‘古’, ‘槁’는 이음에 대한 의도가 가장 잘 드러난다.</p></div>
+    <div><h3><small>#3</small><span class="en">Stay Awake!</span><span class="ko">깨어있으라!</span></h3>
+      <p class="en">“I am Alpha and Omega, the beginning and the end, the first and the last” (Revelation 22:13). The work “Alpha and Omega” is a cross drawn in a single line, where the first stroke and the last are joined into one — showing that the present, completed by joined curves, touches both past and future.</p>
+      <p class="en">Seated on “Peter’s Chair,” one looks at the gap between the moment and eternity, the border between nothing and being. “Watch ye therefore” (Mark 13:35).</p>
+      <p class="ko">“나는 알파요 오메가요 처음과 마지막이요 시작과 끝이라”(요한계시록 22:13). 작품 ‘알파와 오메가’는 첫 선과 끝 선이 하나의 선으로 이어지는, 한 선으로 그린 십자가를 보여준다. 곡선의 이음으로 완성된 현재의 의미가 과거 혹은 미래와 맞닿아 있음을 보여준다.</p>
+      <p class="ko">작품 ‘베드로의 의자’에 앉아서 순간과 영원의 간극, 없음과 있음의 경계를 바라본다. “그러므로 깨어있으라”(마가복음 13:35).</p></div>
+  </div>
+  <ul class="wl" id="wl3"></ul>
+  <div class="wall" data-g="ex3"></div>
+</div></div>
+</div>
+
+<div class="band show" id="cr-col"><div class="wrap">
+  <div class="sec-h"><h2><span class="en">Collection</span><span class="ko">작품 모음</span></h2></div>
+  <p class="note"><span class="en">Pierced light boxes that glow from within, wall crosses, and carved standing crosses on blocks of old wood.</span><span class="ko">안에서 빛이 새어 나오는 투각 조명 십자가, 벽걸이 십자가, 오래된 나무토막 위에 세운 스탠딩 십자가.</span></p>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="wall" id="crwall"></div>
+</div></div>
 </section>
 
 <!-- ============ HOLDING CROSS ============ -->
@@ -312,8 +389,17 @@ const G={
 const CR=[
  ['light','Light crosses','빛 십자가',[8,9,24,27,28,36,37,19,31]],
  ['wall','Wall crosses','벽걸이 십자가',[15,21,29,32,33,35,22,17,1]],
- ['stand','Standing crosses','스탠딩 십자가',[2,10,11,12,13,14,16,18,20,23,26,34,25]],
- ['studio','In the studio','공방에서',[3,4,30]]];
+ ['stand','Standing crosses','스탠딩 십자가',[2,10,11,12,13,14,16,18,20,23,26,34,25]]
+];
+const caps3={56:['I Am the Door · 1200×1600 · traditional lattice window, hanji','나는 문이다 · 1200×1600 · 세살창문, 한지'],57:['I Am the Door · 1200×1600 · traditional lattice window, hanji','나는 문이다 · 1200×1600 · 세살창문, 한지'],62:['槁 · 100×150 · ebony, charcoal','槁 · 100×150 · 흑단, 숯'],65:["Peter's Chair · 400×400×700 · 300-year-old reclaimed teak",'베드로의 의자 · 400×400×700 · 3백 년 된 고재 티크'],69:['古 · 100×150 · ebony','古 · 100×150 · 흑단']};
+const rng=(a,b,skip=[])=>Array.from({length:b-a+1},(_,i)=>a+i).filter(n=>!skip.includes(n));
+G.journal=[...set('pp',[5,6],'Studio journal','공방 일지'),...set('cr',[3,4,30],'At Hodunamu Studio','호두나무공방에서')];
+G.ex1=set('pp',rng(9,20,[17]),'The Beginning Cross, 2013','시작의 십자가, 2013');
+G.ex2=set('pp',rng(24,48),'Blooming, 2015','피어나다, 2015');
+G.ex3=rng(54,81).map(n=>({src:'pp'+p2(n),cap:caps3[n]?L(...caps3[n]):L('Curves and Connection, 2018','곡선과 이음, 2018')}));
+G.ex3.unshift({src:'pp02',cap:L('Gallery 1898, 2018','1898갤러리, 2018')});
+const w3=[['Father','아버지','130×150','petrified wood, stained glass','나무화석, 스테인드글라스'],['Shelter','안식처','150×150','walnut','월넛'],['Mother and Child 母子','母子','130×50, 170×50','ebony','흑단'],['Family 家族','가족(家族)','160×70, 190×70','padauk','파덕'],['I Am the Door','나는 문이다','1200×1600','traditional lattice window, hanji','세살창문, 한지'],['古','古','100×150','ebony','흑단'],['槁','槁','100×150','ebony, charcoal','흑단, 숯'],['Alpha and Omega','알파와 오메가','230×550','ebony, silver','흑단, silver'],["Peter's Chair",'베드로의 의자','400×400×700','300-year-old reclaimed teak','3백 년 된 고재 티크']];
+document.getElementById('wl3').innerHTML=w3.map(w=>`<li>${L(w[0],w[1])}<span>${w[2]} · ${L(w[3],w[4])}</span></li>`).join('');
 G.cr=CR.flatMap(c=>set('cr',c[3],c[1],c[2]).map(x=>(x.g=c[0],x)));
 
 const tile=(x,i,g)=>`<button type="button" data-g="${g}" data-i="${i}"><img loading="lazy" src="img/${x.src}t.jpg" alt=""></button>`;
@@ -356,6 +442,7 @@ const route=()=>{const h=location.hash.slice(1),p=pages.includes(h)?h:'home';
   for(const a of $$('.nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+p&&!a.dataset.go),$$('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(!t)return;e.preventDefault();document.getElementById(t.dataset.to).scrollIntoView({behavior:'smooth'})});
 $('.nav a[data-go]').addEventListener('click',e=>{e.preventDefault();$('#contact').scrollIntoView({behavior:'smooth'})});
 }
 </script>
